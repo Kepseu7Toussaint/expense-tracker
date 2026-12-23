@@ -1,0 +1,10 @@
+{{define "content"}}{{with .Data}}
+<section class="narrow">
+  <h1>Удалить трату?</h1>
+  <p class="description">{{date .Date}}, {{.CategoryName}}: {{.Description}}, <strong>{{.Amount}} ₽</strong></p>
+  <p>Восстановить её будет нельзя.</p>
+  <form method="POST" action="/expenses/{{.ID}}/delete">
+    <p class="actions"><button class="button-danger" type="submit">Удалить</button> <a href="/expenses">Отмена</a></p>
+  </form>
+</section>
+{{end}}{{end}}

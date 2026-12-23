@@ -1,0 +1,11 @@
+{{define "content"}}
+<section class="narrow">
+  <h1>Учёт личных трат</h1>
+  <p>Добро пожаловать! Записывайте расходы, находите их по категории и датам и смотрите, на что уходят деньги.</p>
+  {{if .User}}
+    <p class="actions"><a class="button" href="/expenses">Открыть мои траты</a></p>
+  {{else}}
+    <p class="actions"><a class="button" href="/register">Зарегистрироваться</a> <a href="/login">Войти</a></p>
+  {{end}}
+</section>
+{{end}}

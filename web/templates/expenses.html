@@ -1,0 +1,51 @@
+{{define "content"}}{{with .Data}}
+<div class="title-row">
+  <h1>Мои траты</h1>
+  <a class="button" href="/expenses/new">Добавить трату</a>
+</div>
+
+<form class="filters" method="GET" action="/expenses">
+  <div>
+    <label for="category">Категория</label>
+    <select id="category" name="category">
+      <option value="">Все</option>
+      {{range .Categories}}<option value="{{.ID}}"{{if eq (print .ID) $.Data.Category}} selected{{end}}>{{.Name}}</option>
+      {{end}}
+    </select>
+  </div>
+  <div>
+    <label for="from">От</label>
+    <input id="from" name="from" type="date" value="{{.From}}">
+  </div>
+  <div>
+    <label for="to">До</label>
+    <input id="to" name="to" type="date" value="{{.To}}">
+  </div>
+  <button type="submit">Показать</button>
+  {{if .Filtered}}<a href="/expenses">Сбросить</a>{{end}}
+</form>
+{{range .Errors}}<p class="error" role="alert">{{.}}</p>{{end}}
+
+{{if .Expenses}}
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Дата</th><th>Категория</th><th>Описание</th><th class="num">Сумма, ₽</th><th><span class="sr-only">Действия</span></th></tr></thead>
+    <tbody>
+      {{range .Expenses}}
+      <tr>
+        <td class="nowrap">{{date .Date}}</td>
+        <td>{{.CategoryName}}</td>
+        <td class="description">{{.Description}}</td>
+        <td class="num">{{.Amount}}</td>
+        <td class="row-actions"><a href="/expenses/{{.ID}}/edit" aria-label="Изменить: {{.Description}}">Изменить</a> <a class="danger" href="/expenses/{{.ID}}/delete" aria-label="Удалить: {{.Description}}">Удалить</a></td>
+      </tr>
+      {{end}}
+    </tbody>
+    <tfoot><tr><th colspan="3">Итого</th><td class="num">{{.Total}}</td><td></td></tr></tfoot>
+  </table>
+  </div>
+  <p><a href="{{.ExportURL}}">Скачать {{if .Filtered}}эту выборку{{else}}все траты{{end}} в CSV</a></p>
+{{else if not .Errors}}
+  <p class="empty">{{if .Filtered}}По этим условиям трат нет. <a href="/expenses">Показать все</a>{{else}}Здесь пока пусто. <a href="/expenses/new">Добавьте первую трату</a>{{end}}</p>
+{{end}}
+{{end}}{{end}}

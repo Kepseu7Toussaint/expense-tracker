@@ -1,0 +1,22 @@
+{{define "content"}}{{with .Data}}
+<section class="narrow">
+  <h1>Регистрация</h1>
+  <form class="stack" method="POST" action="/register" novalidate>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" value="{{.Email}}" required{{if .Errors.email}} aria-invalid="true" aria-describedby="email-error"{{end}}>
+    {{with .Errors.email}}<p class="error" id="email-error">{{.}}</p>{{end}}
+
+    <label for="password">Пароль</label>
+    <input id="password" name="password" type="password" autocomplete="new-password" required aria-describedby="password-hint{{if .Errors.password}} password-error{{end}}"{{if .Errors.password}} aria-invalid="true"{{end}}>
+    <p class="hint" id="password-hint">Не короче 8 символов</p>
+    {{with .Errors.password}}<p class="error" id="password-error">{{.}}</p>{{end}}
+
+    <label for="confirm">Повторите пароль</label>
+    <input id="confirm" name="confirm" type="password" autocomplete="new-password" required{{if .Errors.confirm}} aria-invalid="true" aria-describedby="confirm-error"{{end}}>
+    {{with .Errors.confirm}}<p class="error" id="confirm-error">{{.}}</p>{{end}}
+
+    <button type="submit">Зарегистрироваться</button>
+  </form>
+  <p>Уже есть аккаунт? <a href="/login">Войти</a></p>
+</section>
+{{end}}{{end}}

@@ -1,0 +1,37 @@
+{{define "head"}}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js" integrity="sha384-15+MaZPOQzB6LgzespevqKOM2SRE6r5627BhWsFOtm0OQQS0adbw35Gsmt3mxPVE" crossorigin="anonymous" defer></script>
+  <script src="/static/stats.js" defer></script>
+{{end}}
+{{define "content"}}{{with .Data}}
+<h1>Статистика</h1>
+<div class="stats">
+  <section aria-labelledby="cat-title">
+    <h2 id="cat-title">По категориям</h2>
+    <form class="filters" id="category-form">
+      <div><label for="from">От</label><input id="from" name="from" type="date" value="{{.Year}}-01-01"></div>
+      <div><label for="to">До</label><input id="to" name="to" type="date" value="{{.Year}}-12-31"></div>
+      <button type="submit">Показать</button>
+    </form>
+    <p class="message" id="category-message" role="status"></p>
+    <div class="chart"><canvas id="category-chart" role="img" aria-label="Круговая диаграмма трат по категориям, данные в таблице ниже"></canvas></div>
+    <table id="category-table" hidden>
+      <thead><tr><th>Категория</th><th class="num">Трат</th><th class="num">Сумма, ₽</th><th class="num">Доля</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+  <section aria-labelledby="month-title">
+    <h2 id="month-title">По месяцам</h2>
+    <form class="filters" id="month-form">
+      <div><label for="year">Год</label>
+        <select id="year" name="year">{{range .Years}}<option{{if eq . $.Data.Year}} selected{{end}}>{{.}}</option>{{end}}</select></div>
+    </form>
+    <p class="message" id="month-message" role="status"></p>
+    <div class="chart"><canvas id="month-chart" role="img" aria-label="Столбчатая диаграмма трат по месяцам, данные в таблице ниже"></canvas></div>
+    <table id="month-table" hidden>
+      <thead><tr><th>Месяц</th><th class="num">Трат</th><th class="num">Сумма, ₽</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</div>
+<noscript><p class="error">Для графиков нужен JavaScript.</p></noscript>
+{{end}}{{end}}

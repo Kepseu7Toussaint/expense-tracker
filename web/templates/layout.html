@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  {{block "head" .}}{{end}}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="/">Учёт трат</a>
+      <nav aria-label="Основное меню">
+        {{if .User}}
+          <a href="/expenses"{{if eq .Page "expenses"}} aria-current="page"{{end}}>Траты</a>
+          <a href="/stats"{{if eq .Page "stats"}} aria-current="page"{{end}}>Статистика</a>
+          <a href="/expenses/export">Экспорт</a>
+          <a href="/about"{{if eq .Page "about"}} aria-current="page"{{end}}>О проекте</a>
+        {{else}}
+          <a href="/about"{{if eq .Page "about"}} aria-current="page"{{end}}>О проекте</a>
+          <a href="/login"{{if eq .Page "login"}} aria-current="page"{{end}}>Вход</a>
+          <a href="/register"{{if eq .Page "register"}} aria-current="page"{{end}}>Регистрация</a>
+        {{end}}
+      </nav>
+      {{if .User}}
+        <form class="account" method="POST" action="/logout">
+          <span class="muted">{{.User.Email}}</span>
+          <button class="link" type="submit">Выйти</button>
+        </form>
+      {{end}}
+    </div>
+  </header>
+  <main class="container">
+    {{template "content" .}}
+  </main>
+</body>
+</html>

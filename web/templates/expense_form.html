@@ -1,0 +1,28 @@
+{{define "content"}}{{with .Data}}
+<section class="narrow">
+  <h1>{{if .IsEdit}}Изменить трату{{else}}Новая трата{{end}}</h1>
+  <form class="stack" method="POST" action="{{.Action}}" novalidate>
+    <label for="amount">Сумма, ₽</label>
+    <input id="amount" name="amount" inputmode="decimal" autocomplete="off" value="{{.Form.Amount}}" required{{if .Errors.amount}} aria-invalid="true" aria-describedby="amount-error"{{end}}>
+    {{with .Errors.amount}}<p class="error" id="amount-error">{{.}}</p>{{end}}
+
+    <label for="category">Категория</label>
+    <select id="category" name="category" required{{if .Errors.category}} aria-invalid="true" aria-describedby="category-error"{{end}}>
+      <option value="">Выберите</option>
+      {{range .Categories}}<option value="{{.ID}}"{{if eq (print .ID) $.Data.Form.Category}} selected{{end}}>{{.Name}}</option>
+      {{end}}
+    </select>
+    {{with .Errors.category}}<p class="error" id="category-error">{{.}}</p>{{end}}
+
+    <label for="description">Описание</label>
+    <input id="description" name="description" maxlength="200" value="{{.Form.Description}}" required{{if .Errors.description}} aria-invalid="true" aria-describedby="description-error"{{end}}>
+    {{with .Errors.description}}<p class="error" id="description-error">{{.}}</p>{{end}}
+
+    <label for="date">Дата</label>
+    <input id="date" name="date" type="date" value="{{.Form.Date}}" required{{if .Errors.date}} aria-invalid="true" aria-describedby="date-error"{{end}}>
+    {{with .Errors.date}}<p class="error" id="date-error">{{.}}</p>{{end}}
+
+    <p class="actions"><button type="submit">{{if .IsEdit}}Сохранить{{else}}Добавить{{end}}</button> <a href="/expenses">Отмена</a></p>
+  </form>
+</section>
+{{end}}{{end}}
